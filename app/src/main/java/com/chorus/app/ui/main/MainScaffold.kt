@@ -22,6 +22,7 @@ import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
@@ -155,7 +156,7 @@ private fun HomeScreen(vm: ChorusViewModel, onAddToPlaylist: (Track) -> Unit) {
     ) {
         Text(
             "Chorus",
-            style = androidx.compose.material3.MaterialTheme.typography.headlineSmall,
+            style = MaterialTheme.typography.headlineSmall,
             color = ChorusPink,
             modifier = Modifier.padding(start = 16.dp, top = 12.dp, bottom = 12.dp),
         )
@@ -192,28 +193,31 @@ private fun SearchScreen(vm: ChorusViewModel, onAddToPlaylist: (Track) -> Unit) 
             .fillMaxSize()
             .statusBarsPadding()
     ) {
+        Text(
+            "Cari",
+            style = MaterialTheme.typography.headlineSmall,
+            color = Color.White,
+            modifier = Modifier.padding(start = 16.dp, top = 12.dp, bottom = 10.dp),
+        )
+
         SearchField(
             query = searchState.query,
             onChange = vm::onSearchQueryChange,
-            placeholder = "Cari lagu atau artis...",
+            placeholder = "Judul lagu atau nama artis...",
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 10.dp),
-        )
-
-        Text(
-            "Hasil dari Audius (lagu utuh) ditaro paling atas, disusul katalog iTunes (cuplikan 30 detik).",
-            style = androidx.compose.material3.MaterialTheme.typography.bodySmall,
-            color = ChorusMuted,
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
+                .padding(horizontal = 16.dp)
+                .padding(bottom = 8.dp),
         )
 
         TrackList(
             tracks = tracks,
             playingId = playing?.id,
             loading = searchState.loading,
-            emptyText = if (searchState.query.isBlank()) "Ketik sesuatu buat mulai nyari."
-            else "Gak ada hasil.",
+            emptyText = if (searchState.query.isBlank())
+                "Cari lagu atau artis. Lagu utuh dari Audius bakal ditaro paling " +
+                    "atas, disusul katalog iTunes yang cuma cuplikan 30 detik."
+            else "Gak ada yang cocok sama pencarian itu.",
             onTap = vm::onTrackTapped,
             onAddToPlaylist = onAddToPlaylist,
             onEndReached = {},
@@ -281,7 +285,7 @@ fun SectionHeader(title: String, action: (@Composable () -> Unit)? = null) {
     ) {
         Text(
             title,
-            style = androidx.compose.material3.MaterialTheme.typography.titleMedium,
+            style = MaterialTheme.typography.titleMedium,
             color = Color.White,
         )
         action?.invoke()

@@ -27,6 +27,7 @@ import com.chorus.app.ui.discover.ViewMode
 import com.chorus.app.ui.main.MainScaffold
 import com.chorus.app.ui.onboarding.OnboardingScreen
 import com.chorus.app.ui.theme.ChorusInk
+import com.chorus.app.ui.theme.ChorusPink
 import com.chorus.app.ui.theme.ChorusTheme
 
 class MainActivity : ComponentActivity() {
@@ -76,7 +77,10 @@ class MainActivity : ComponentActivity() {
                     Box(Modifier.fillMaxSize()) {
                         when (screen) {
                             Screen.LOADING ->
-                                CircularProgressIndicator(Modifier.align(Alignment.Center))
+                                CircularProgressIndicator(
+                                    modifier = Modifier.align(Alignment.Center),
+                                    color = ChorusPink,
+                                )
                             Screen.ONBOARDING -> OnboardingScreen(vm)
                             Screen.MAIN -> when (mode) {
                                 ViewMode.LIST -> MainScaffold(vm)

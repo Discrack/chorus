@@ -40,6 +40,7 @@ import coil3.compose.AsyncImage
 import com.chorus.app.data.model.Track
 import com.chorus.app.ui.components.CenterMessage
 import com.chorus.app.ui.components.TabChips
+import com.chorus.app.ui.components.TrackArtwork
 import com.chorus.app.ui.discover.ChorusViewModel
 import com.chorus.app.ui.discover.LibraryTab
 import com.chorus.app.ui.theme.ChorusMuted
@@ -141,7 +142,8 @@ fun LibraryScreen(vm: ChorusViewModel, onAddToPlaylist: (Track) -> Unit) {
             LibraryTab.PLAYLISTS -> {
                 if (playlists.isEmpty()) {
                     CenterMessage(
-                        "Belum ada playlist. Tap ikon ➕ di lagu mana pun buat bikin yang pertama."
+                        "Belum ada playlist. Tap ikon tambah-ke-playlist di sebelah " +
+                            "kanan lagu mana pun buat bikin yang pertama."
                     )
                 } else {
                     LazyColumn(Modifier.fillMaxSize()) {
@@ -153,15 +155,7 @@ fun LibraryScreen(vm: ChorusViewModel, onAddToPlaylist: (Track) -> Unit) {
                                     .padding(horizontal = 16.dp, vertical = 10.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
-                                AsyncImage(
-                                    model = playlist.cover,
-                                    contentDescription = null,
-                                    contentScale = ContentScale.Crop,
-                                    modifier = Modifier
-                                        .size(60.dp)
-                                        .clip(RoundedCornerShape(10.dp))
-                                        .background(ChorusSurface),
-                                )
+                                TrackArtwork(url = playlist.cover, size = 60.dp)
                                 Spacer(Modifier.width(14.dp))
                                 Column(Modifier.weight(1f)) {
                                     Text(

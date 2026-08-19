@@ -18,8 +18,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.PlaylistAdd
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Fullscreen
 import androidx.compose.material.icons.filled.GraphicEq
+import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Search
@@ -45,7 +45,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.chorus.app.data.Playlist
@@ -53,6 +55,43 @@ import com.chorus.app.data.model.Track
 import com.chorus.app.ui.theme.ChorusMuted
 import com.chorus.app.ui.theme.ChorusPink
 import com.chorus.app.ui.theme.ChorusSurface
+
+/**
+ * Cover lagu. Sebagian lagu Audius gak punya artwork sama sekali, dan kotak
+ * abu-abu kosong keliatan kayak gambarnya gagal dimuat. Ikon not balok bikin
+ * jelas kalau emang gak ada gambarnya.
+ */
+@Composable
+fun TrackArtwork(
+    url: String?,
+    size: Dp,
+    corner: Dp = 10.dp,
+    modifier: Modifier = Modifier,
+) {
+    Box(
+        modifier
+            .size(size)
+            .clip(RoundedCornerShape(corner))
+            .background(ChorusSurface),
+        contentAlignment = Alignment.Center,
+    ) {
+        if (url.isNullOrBlank()) {
+            Icon(
+                Icons.Filled.MusicNote,
+                contentDescription = null,
+                tint = ChorusMuted,
+                modifier = Modifier.size(size / 2.4f),
+            )
+        } else {
+            AsyncImage(
+                model = url,
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize(),
+            )
+        }
+    }
+}
 
 /** Satu baris lagu. Dipake di Home, Cari, Playlist, dan Riwayat. */
 @Composable
@@ -71,15 +110,7 @@ fun TrackRow(
             .padding(horizontal = 16.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        AsyncImage(
-            model = track.artworkUrl,
-            contentDescription = null,
-            contentScale = ContentScale.Crop,
-            modifier = Modifier
-                .size(56.dp)
-                .clip(RoundedCornerShape(10.dp))
-                .background(ChorusSurface),
-        )
+        TrackArtwork(url = track.artworkUrl, size = 56.dp)
 
         Spacer(Modifier.width(14.dp))
 
@@ -212,8 +243,18 @@ fun <T> TabChips(
 
 @Composable
 fun CenterMessage(text: String) {
-    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        Text(text, color = ChorusMuted)
+    Box(
+        Modifier
+            .fillMaxSize()
+            .padding(horizontal = 40.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text,
+            color = ChorusMuted,
+            textAlign = TextAlign.Center,
+            style = MaterialTheme.typography.bodyLarge,
+        )
     }
 }
 
@@ -237,15 +278,7 @@ fun MiniPlayer(
             .padding(10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        AsyncImage(
-            model = track.artworkUrl,
-            contentDescription = null,
-            contentScale = ContentScale.Crop,
-            modifier = Modifier
-                .size(44.dp)
-                .clip(RoundedCornerShape(10.dp))
-                .background(ChorusSurface),
-        )
+        TrackArtwork(url = track.artworkUrl, size = 44.dp)
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
             Text(
@@ -263,6 +296,8 @@ fun MiniPlayer(
                 style = MaterialTheme.typography.bodySmall,
             )
         }
+        // Cuma dua tombol. Tombol "layar penuh" dibuang karena seluruh bar ini
+        // udah bisa di-tap buat buka layar penuh — ikonnya cuma nambah rame.
         IconButton(onClick = onPlayPause) {
             Icon(
                 imageVector = if (isPlaying) Icons.Filled.Pause else Icons.Filled.PlayArrow,
@@ -272,9 +307,6 @@ fun MiniPlayer(
         }
         IconButton(onClick = onNext) {
             Icon(Icons.Filled.SkipNext, contentDescription = "Lagu berikutnya", tint = Color.White)
-        }
-        IconButton(onClick = onExpand) {
-            Icon(Icons.Filled.Fullscreen, contentDescription = "Layar penuh", tint = Color.White)
         }
     }
 }
@@ -326,15 +358,7 @@ fun PlaylistSheet(
                         .padding(vertical = 12.dp, horizontal = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    AsyncImage(
-                        model = playlist.cover,
-                        contentDescription = null,
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier
-                            .size(44.dp)
-                            .clip(RoundedCornerShape(8.dp))
-                            .background(Color.Black.copy(alpha = 0.4f)),
-                    )
+                    TrackArtwork(url = playlist.cover, size = 44.dp, corner = 8.dp)
                     Spacer(Modifier.width(12.dp))
                     Column(Modifier.weight(1f)) {
                         Text(playlist.name, color = Color.White, fontWeight = FontWeight.SemiBold)
