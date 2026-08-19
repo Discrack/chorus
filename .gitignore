@@ -1,0 +1,11 @@
+# Kunci API ada di sini — jangan pernah masuk git
+local.properties
+
+*.iml
+.gradle/
+.idea/
+.DS_Store
+build/
+captures/
+.externalNativeBuild
+.cxx
